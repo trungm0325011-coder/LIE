@@ -1,0 +1,196 @@
+% =======================================================
+% Bilingual International CV (EN–VI) — Trung Tran (2025)
+% One-file, pdfLaTeX, with safe image handling
+% =======================================================
+\documentclass[a4paper,11pt]{article}
+
+% ---- Vietnamese & basics (pdfLaTeX) ----
+\usepackage[T5]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[vietnamese,english]{babel}
+\usepackage[margin=1.5cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{images/}{assets/}}   % tìm ảnh ở các thư mục này
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{paracol}      % 2 columns
+\usepackage{fontawesome5} % icons
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{calligra}     % signature font
+\usepackage{ifthen}
+\usepackage{filecontents}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+
+% ---- Brand colors (blue–white professional) ----
+\definecolor{navy}{RGB}{0,51,102}      % #003366
+\definecolor{steel}{RGB}{110,125,140}
+\definecolor{silver}{RGB}{235,238,242}
+\definecolor{textdim}{gray}{0.35}
+
+% ---- Chips (skill tags) ----
+\newcommand{\tagchip}[1]{%
+  \tikz[baseline]\node[
+    fill=navy!6, draw=navy!25, text=navy!85,
+    rounded corners=9pt, inner xsep=7pt, inner ysep=3pt
+  ]{\scriptsize #1};\hspace{2pt}
+}
+
+% ---- Gradient skill bar (0–100) ----
+\newcommand{\skillbar}[2]{% label, percent
+  \noindent\small #1
+  \begin{tikzpicture}[x=0.06cm,y=0.22cm,baseline]
+    \shade[left color=navy,right color=steel,rounded corners=2pt] (0,0) rectangle (#2,1);
+    \fill[black!12,rounded corners=2pt] (#2,0) rectangle (100,1);
+  \end{tikzpicture}\par\vspace{2pt}
+}
+
+% ---- Round portrait + safe fallback ----
+\newcommand{\circlephoto}[2][4.4cm]{%
+  \begin{tikzpicture}
+    \clip (0,0) circle (#1/2);
+    \node at (0,0) {\includegraphics[width=#1,height=#1]{#2}};
+    \draw[line width=1.2pt,color=white] (0,0) circle (#1/2);
+  \end{tikzpicture}
+}
+\newcommand{\safephoto}{%
+  \IfFileExists{avatar.jpg}{\circlephoto[4.4cm]{avatar}}{%
+    % Placeholder tròn khi thiếu ảnh
+    \begin{tikzpicture}
+      \fill[navy!12] (0,0) circle (2.2cm);
+      \draw[white,line width=1pt] (0,0) circle (2.2cm);
+      \node[text=navy, font=\bfseries\Large] at (0,0){TT};
+    \end{tikzpicture}%
+  }%
+}
+
+% ---- Header banner with subtle gradient ----
+\newcommand{\Header}{%
+\begin{tikzpicture}
+  % gradient band
+  \path[shade, left color=navy, right color=steel, shading angle=0]
+       (0,0) rectangle (\linewidth,3.0);
+  % thin silver line
+  \fill[silver] (0,2.7) rectangle (\linewidth,2.9);
+  % name + title
+  \node[anchor=west] at (0.6,0.5){
+    \begin{minipage}{0.63\linewidth}
+      {\fontsize{26}{28}\selectfont\bfseries\color{white}Trung Tran \normalsize(\foreignlanguage{vietnamese}{Trần Quốc Trung})}\\[3pt]
+      {\Large\color{silver!85}Business and Veterinary Master’s Student — Can Tho University}\\[2pt]
+      {\small
+        \color{white}{\faIcon{map-marker-alt} Singapore / Vietnam} \quad
+        \color{white}{\faIcon{envelope} \href{mailto:trungcodervip@gmail.com}{trungcodervip@gmail.com}} \quad
+        \color{white}{\faIcon{phone} 0945350xxx}
+      }
+    \end{minipage}
+  };
+  % portrait on the right (safe)
+  \node[anchor=east] at (\linewidth-0.6,0.65){\safephoto};
+\end{tikzpicture}
+\vspace{0.55cm}
+}
+
+% ---- Timeline convenience ----
+\newenvironment{timeline}{\begin{itemize}[leftmargin=1.2em,itemsep=4pt]}{\end{itemize}}
+\newcommand{\titem}[3]{% years, title, org/place
+  \item \textbf{#2} \hfill \textcolor{textdim}{#1}\\
+  \textit{\small #3}
+}
+
+% ---- Lists ----
+\setlist[itemize]{noitemsep,topsep=2pt,leftmargin=1.1em}
+\setlength{\columnsep}{1.0cm}
+
+% ---- Signature ----
+\newcommand{\signature}{\par\bigskip{\centering{\calligra\Large Trung Tran}\par}}
+
+% =======================================================
+\begin{document}
+\pagecolor{white}
+\Header
+
+\begin{paracol}{2}
+
+% ===================== LEFT COLUMN ======================
+\section*{\color{navy}Profile — Hồ sơ}
+\small
+\textbf{EN:} Master’s student in Veterinary Medicine at Can Tho University and small-business owner in pet medicine and feed. Focused on \textbf{immunology}, \textbf{PCR}, and the \textbf{application of AI} to diagnostics and community veterinary care.\par
+\textbf{VI:} Học viên cao học Thú y (ĐH Cần Thơ), đồng thời vận hành cửa hàng thuốc thú y \& thức ăn chăn nuôi. Quan tâm \textbf{miễn dịch học}, \textbf{PCR} và \textbf{ứng dụng AI} vào chẩn đoán, chăm sóc thú y cộng đồng.
+
+\section*{\color{navy}Core Skills — Kỹ năng chính}
+\skillbar{Immunology / Miễn dịch}{88}
+\skillbar{Veterinary Pharmacology / Dược lý thú y}{82}
+\skillbar{PCR \& Thermal Cycling / PCR \& chu kỳ nhiệt}{78}
+\skillbar{Research Synthesis / Tổng quan bài báo}{86}
+
+\section*{\color{navy}Tools — Công cụ}
+\skillbar{MS Office / Google Docs}{92}
+\skillbar{Overleaf (LaTeX)}{88}
+\skillbar{Canva / Document Design}{85}
+\skillbar{GitHub Pages / Web}{75}
+
+\section*{\color{navy}Programming — Lập trình}
+\skillbar{JavaScript (web/app basics)}{65}
+\skillbar{Python (data basics)}{60}
+
+\section*{\color{navy}Languages — Ngoại ngữ}
+\skillbar{English (B1–B2; academic reading)}{80}
+\small Vietnamese (native) — Tiếng Việt (bản ngữ)
+
+\section*{\color{navy}Highlights — Nổi bật}
+\tagchip{Immunology}\tagchip{PCR}\tagchip{AI in Vet Med}\par
+\tagchip{Store Ops}\tagchip{Digital Workflow}\tagchip{Overleaf}\tagchip{GitHub}
+
+\vfill
+\switchcolumn
+
+% ===================== RIGHT COLUMN =====================
+\section*{\color{navy}Education — Học vấn}
+\begin{timeline}
+  \titem{2024—Present}{M.Vet. (in progress)}{Can Tho University — \foreignlanguage{vietnamese}{Đại học Cần Thơ}}
+  \begin{itemize}
+    \item \textbf{EN:} Topic: regulation of immune responses; AI-assisted veterinary diagnostics.
+    \item \textbf{VI:} Định hướng: kiểm soát \& điều hòa đáp ứng miễn dịch; chẩn đoán thú y hỗ trợ AI.
+  \end{itemize}
+
+  \titem{2015—2019}{B.Sc. [Major]}{[University]}
+\end{timeline}
+
+\section*{\color{navy}Experience — Kinh nghiệm}
+\textbf{Pet Medicine \& Feed Shop Owner — Chủ cửa hàng} \hfill \textcolor{textdim}{2020—Present}\\
+\textit{Cần Thơ, Việt Nam}\\[-2pt]
+\begin{itemize}
+  \item \textbf{EN:} Advised pet care and basic protocols; tracked treatment responses; maintained supplier relations.
+  \item \textbf{VI:} Tư vấn chăm sóc thú cưng, phác đồ cơ bản; theo dõi đáp ứng; làm việc với nhà cung cấp.
+  \item \textbf{EN:} Digitized case–drug logs and experimented with simple AI triage ideas.
+  \item \textbf{VI:} Số hoá hồ sơ bệnh–thuốc, thử nghiệm gợi ý phân loại ca bằng AI đơn giản.
+\end{itemize}
+
+\section*{\color{navy}Academic Projects — Dự án / Học thuật}
+\begin{itemize}
+  \item \textbf{EN:} \textit{Overview of factors regulating immune responses in veterinary medicine} (2025).  
+        \textbf{VI:} \textit{Tổng quan yếu tố điều hòa đáp ứng miễn dịch trong thú y} (2025).
+  \item \textbf{EN:} \textit{AI in Veterinary Medicine:} simple pipeline for case classification and terminology standardization.  
+        \textbf{VI:} \textit{AI trong Thú y:} khung phân loại ca và chuẩn hoá thuật ngữ.
+  \item \textbf{EN:} \textit{PCR practice:} reading thermal cycles; basic primer ideas for \textit{Riemerella anatipestifer}.  
+        \textbf{VI:} \textit{Thực hành PCR:} đọc chu kỳ nhiệt; ý tưởng mồi cơ bản cho \textit{R. anatipestifer}.
+\end{itemize}
+
+\section*{\color{navy}Career Objective — Mục tiêu nghề nghiệp}
+\small
+\textbf{EN:} Deliver practical, AI-informed veterinary diagnostics and responsible medicine use for communities; complete a strong master’s thesis with local applicability in Can Tho.  
+\textbf{VI:} Xây dựng chẩn đoán thú y ứng dụng AI và dùng thuốc có trách nhiệm cho cộng đồng; hoàn thành luận văn thạc sĩ có giá trị ứng dụng tại Cần Thơ.
+
+% ---- signature line ----
+\bigskip
+\noindent\color{navy}\rule{\linewidth}{0.4pt}
+\signature
+{\centering\small\color{textdim}Singapore / Vietnam \quad|\quad \href{mailto:trungcodervip@gmail.com}{trungcodervip@gmail.com} \quad|\quad 0945350xxx\par}
+
+\end{paracol}
+\end{document}
+
+
+
+
+ 
